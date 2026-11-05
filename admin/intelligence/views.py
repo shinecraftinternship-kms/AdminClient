@@ -2,6 +2,7 @@ import csv
 import io
 import logging
 from datetime import timedelta
+from django.http import HttpResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
@@ -263,7 +264,7 @@ class AlertExportView(APIView):
         if status_filter:
             qs = qs.filter(status=status_filter)
 
-        response = __import__("django.http").HttpResponse(content_type="text/csv")
+        response = HttpResponse(content_type="text/csv")
         response["Content-Disposition"] = 'attachment; filename="alerts.csv"'
         writer = csv.writer(response)
         writer.writerow(["Title", "Severity", "Category", "Module", "Status",
@@ -688,7 +689,7 @@ class AuditLogExportView(APIView):
         if date_to:
             qs = qs.filter(timestamp__lte=date_to)
 
-        response = __import__("django.http").HttpResponse(content_type="text/csv")
+        response = HttpResponse(content_type="text/csv")
         response["Content-Disposition"] = 'attachment; filename="audit_log.csv"'
         writer = csv.writer(response)
         writer.writerow(["Timestamp", "Username", "Module", "Action", "Object Type",

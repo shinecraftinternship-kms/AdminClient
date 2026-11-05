@@ -1062,12 +1062,6 @@ class DowntimeAnalyticsView(APIView):
             start_time__year=today.year
         ).aggregate(avg=Avg("duration_hours"))["avg"] or 0
 
-        by_reason = dict(
-            DowntimeRecord.objects.filter(start_time__year=today.year)
-            .values_list("reason")
-            .annotate(c=Count("id"), total_hrs=Sum("duration_hours"))
-            .values_list("reason", None)
-        )
         by_reason_list = []
         for d in DowntimeRecord.objects.filter(start_time__year=today.year).values("reason").annotate(
             c=Count("id"), total_hrs=Sum("duration_hours")
