@@ -3853,8 +3853,10 @@ class ExecutiveAnalyticsView(APIView):
             emp_qs = emp_qs.filter(company=company)
             loc_qs = loc_qs.filter(company=company)
             mon_qs = mon_qs.filter(client__company=company)
-            mnt_qs = mnt_qs.filter(company=company)
-            lic_qs = lic_qs.filter(company=company)
+            # MaintenanceRecord/SoftwareLicense have no direct company FK;
+            # scope them through their owning asset/department instead.
+            mnt_qs = mnt_qs.filter(asset__company=company)
+            lic_qs = lic_qs.filter(department__company=company)
             alert_qs = alert_qs.filter(client__company=company) if hasattr(Alert, 'client') else alert_qs
             audit_qs = audit_qs.filter(company=company) if hasattr(AuditLogEntry, 'company') else audit_qs
             client_qs = client_qs.filter(company=company)
